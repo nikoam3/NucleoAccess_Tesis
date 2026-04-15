@@ -38,7 +38,8 @@ El sistema incluye un módulo de trazabilidad que agrupa los movimientos por car
 
 ## ⚙️ Instalación
 
-1.  Ejecutar Setup.exe
+1. [Descargar Ejecutable aquí](https://github.com/nikoam3/NucleoAccess_Tesis/releases/tag/NucleoAccess)  
+2. Ejecutar Setup.exe
 
 ---
 
