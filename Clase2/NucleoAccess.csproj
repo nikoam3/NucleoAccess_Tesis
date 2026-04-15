@@ -1,0 +1,509 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AEE49A58-4C6C-4535-ADA8-9222B8063913}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>NucleoAccess</RootNamespace>
+    <AssemblyName>NucleoAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts, Version=0.9.8.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.WinForms.NetCore3.0.9.8\lib\net45\LiveCharts.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts.WinForms, Version=0.9.8.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.WinForms.NetCore3.0.9.8\lib\net45\LiveCharts.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts.Wpf, Version=0.9.8.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.WinForms.NetCore3.0.9.8\lib\net45\LiveCharts.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AnalysisServices.AppLocal, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.AnalysisServices.AppLocal.Tabular, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.ReportingServices.Soap">
+      <HintPath>..\..\..\..\..\..\..\..\..\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Reporting Services\Microsoft.ReportingServices.Soap.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Messaging" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Data\Models\CardRfids.cs" />
+    <Compile Include="Data\Models\TasksLogs.cs" />
+    <Compile Include="Data\Models\DTO\UsersDTO.cs" />
+    <Compile Include="Data\Models\UsersLogin.cs" />
+    <Compile Include="Data\Models\ZoneSequences.cs" />
+    <Compile Include="Data\Repository\CardRfidRepository.cs" />
+    <Compile Include="Data\Repository\UserLoginRepository.cs" />
+    <Compile Include="Data\Service\CardRfidService.cs" />
+    <Compile Include="Data\Service\UserLoginService.cs" />
+    <Compile Include="Forms\AcercaDe.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AcercaDe.Designer.cs">
+      <DependentUpon>AcercaDe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Models\AccessLogs.cs" />
+    <Compile Include="Data\Models\Dosimeters.cs" />
+    <Compile Include="Data\Models\Tasks.cs" />
+    <Compile Include="Data\Models\Users.cs" />
+    <Compile Include="Data\Models\UsersZonesAccess.cs" />
+    <Compile Include="Data\Models\Zones.cs" />
+    <Compile Include="Data\Repository\AccessControlRepository.cs" />
+    <Compile Include="Data\NucleoAccessContext.cs" />
+    <Compile Include="Data\Repository\AccessLogRepository.cs" />
+    <Compile Include="Data\Repository\TaskLogsRepository.cs" />
+    <Compile Include="Data\Repository\DosimeterRepository.cs" />
+    <Compile Include="Data\Repository\TaskRepository.cs" />
+    <Compile Include="Data\Repository\UserRepository.cs" />
+    <Compile Include="Data\Repository\UserZoneAccessRepository.cs" />
+    <Compile Include="Data\Repository\ZoneRepository.cs" />
+    <Compile Include="Data\Service\AccessLogService.cs" />
+    <Compile Include="Data\Service\TaskLogsService.cs" />
+    <Compile Include="Data\Service\DosimeterService.cs" />
+    <Compile Include="Data\Service\TaskService.cs" />
+    <Compile Include="Data\Service\UserZoneAccessService.cs" />
+    <Compile Include="Data\Service\ZoneService.cs" />
+    <Compile Include="Forms\Control de Acceso\AccessLogsEnVivo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\AccessLogsEnVivo.Designer.cs">
+      <DependentUpon>AccessLogsEnVivo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\AgregarZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\AgregarZona.Designer.cs">
+      <DependentUpon>AgregarZona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\GestionAccesos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\GestionAccesos.Designer.cs">
+      <DependentUpon>GestionAccesos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\GestiondeZonas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\GestiondeZonas.Designer.cs">
+      <DependentUpon>GestiondeZonas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\ModificarAccesos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\ModificarAccesos.Designer.cs">
+      <DependentUpon>ModificarAccesos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\ModificarZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\ModificarZona.Designer.cs">
+      <DependentUpon>ModificarZona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\Simulación.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Control de Acceso\Simulación.Designer.cs">
+      <DependentUpon>Simulación.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoModificar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoModificar.Designer.cs">
+      <DependentUpon>EmpleadoModificar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoTarjetaRFID.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoTarjetaRFID.Designer.cs">
+      <DependentUpon>EmpleadoTarjetaRFID.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\AccessLogsHist.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\AccessLogsHist.Designer.cs">
+      <DependentUpon>AccessLogsHist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\AccesoDenegadoXUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\AccesoDenegadoXUser.Designer.cs">
+      <DependentUpon>AccesoDenegadoXUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TasaExitoFallo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TasaExitoFallo.Designer.cs">
+      <DependentUpon>TasaExitoFallo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TopUsersXZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TopUsersXZona.Designer.cs">
+      <DependentUpon>TopUsersXZona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoDiario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoDiario.Designer.cs">
+      <DependentUpon>TraficoDiario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoHorario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoHorario.Designer.cs">
+      <DependentUpon>TraficoHorario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisVSLimite.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisVSLimite.Designer.cs">
+      <DependentUpon>DosisVSLimite.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisXTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisXTarea.Designer.cs">
+      <DependentUpon>DosisXTarea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisXUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DosisXUser.Designer.cs">
+      <DependentUpon>DosisXUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DuracionXTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\DuracionXTarea.Designer.cs">
+      <DependentUpon>DuracionXTarea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TareaXDosimetro.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TareaXDosimetro.Designer.cs">
+      <DependentUpon>TareaXDosimetro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TendenciaDiariaXTarea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TendenciaDiariaXTarea.Designer.cs">
+      <DependentUpon>TendenciaDiariaXTarea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TraficoXZRC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TraficoXZRC.Designer.cs">
+      <DependentUpon>TraficoXZRC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoZona.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TraficoZona.Designer.cs">
+      <DependentUpon>TraficoZona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TrazabilidadXUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Control de Accesos\TrazabilidadXUser.Designer.cs">
+      <DependentUpon>TrazabilidadXUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TasksLogsHist.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reportes\Zona Controlada\TasksLogsHist.Designer.cs">
+      <DependentUpon>TasksLogsHist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaAgregar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaAgregar.Designer.cs">
+      <DependentUpon>TareaAgregar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoAgregar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoAgregar.Designer.cs">
+      <DependentUpon>EmpleadoAgregar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoGestion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Empleados\EmpleadoGestion.Designer.cs">
+      <DependentUpon>EmpleadoGestion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaCerrarManual.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaCerrarManual.Designer.cs">
+      <DependentUpon>TareaCerrarManual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaGestion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaGestion.Designer.cs">
+      <DependentUpon>TareaGestion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaIniciaManual.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaIniciaManual.Designer.cs">
+      <DependentUpon>TareaIniciaManual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaModificar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Zona Controlada\TareaModificar.Designer.cs">
+      <DependentUpon>TareaModificar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MenuPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MenuPrincipal.Designer.cs">
+      <DependentUpon>MenuPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NucleoAccessDataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NucleoAccessDataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Data\Models\DTO\UserLoginDTO.cs" />
+    <EmbeddedResource Include="Forms\AcercaDe.resx">
+      <DependentUpon>AcercaDe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\AccessLogsEnVivo.resx">
+      <DependentUpon>AccessLogsEnVivo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\AgregarZona.resx">
+      <DependentUpon>AgregarZona.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\GestionAccesos.resx">
+      <DependentUpon>GestionAccesos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\GestiondeZonas.resx">
+      <DependentUpon>GestiondeZonas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\ModificarAccesos.resx">
+      <DependentUpon>ModificarAccesos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\ModificarZona.resx">
+      <DependentUpon>ModificarZona.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Control de Acceso\Simulación.resx">
+      <DependentUpon>Simulación.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Empleados\EmpleadoModificar.resx">
+      <DependentUpon>EmpleadoModificar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Empleados\EmpleadoTarjetaRFID.resx">
+      <DependentUpon>EmpleadoTarjetaRFID.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\AccessLogsHist.resx">
+      <DependentUpon>AccessLogsHist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Empleados\EmpleadoAgregar.resx">
+      <DependentUpon>EmpleadoAgregar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Empleados\EmpleadoGestion.resx">
+      <DependentUpon>EmpleadoGestion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\AccesoDenegadoXUser.resx">
+      <DependentUpon>AccesoDenegadoXUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TasaExitoFallo.resx">
+      <DependentUpon>TasaExitoFallo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TopUsersXZona.resx">
+      <DependentUpon>TopUsersXZona.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TraficoDiario.resx">
+      <DependentUpon>TraficoDiario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TraficoHorario.resx">
+      <DependentUpon>TraficoHorario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\DosisVSLimite.resx">
+      <DependentUpon>DosisVSLimite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\DosisXTarea.resx">
+      <DependentUpon>DosisXTarea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\DosisXUser.resx">
+      <DependentUpon>DosisXUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\DuracionXTarea.resx">
+      <DependentUpon>DuracionXTarea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\TareaXDosimetro.resx">
+      <DependentUpon>TareaXDosimetro.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\TendenciaDiariaXTarea.resx">
+      <DependentUpon>TendenciaDiariaXTarea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\TraficoXZRC.resx">
+      <DependentUpon>TraficoXZRC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TraficoZona.resx">
+      <DependentUpon>TraficoZona.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Control de Accesos\TrazabilidadXUser.resx">
+      <DependentUpon>TrazabilidadXUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reportes\Zona Controlada\TasksLogsHist.resx">
+      <DependentUpon>TasksLogsHist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Zona Controlada\TareaCerrarManual.resx">
+      <DependentUpon>TareaCerrarManual.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Zona Controlada\TareaGestion.resx">
+      <DependentUpon>TareaGestion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Zona Controlada\TareaIniciaManual.resx">
+      <DependentUpon>TareaIniciaManual.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Zona Controlada\TareaModificar.resx">
+      <DependentUpon>TareaModificar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuPrincipal.resx">
+      <DependentUpon>MenuPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Forms\Zona Controlada\TareaAgregar.resx">
+      <DependentUpon>TareaAgregar.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Data\Service\UserService.cs" />
+    <None Include="NucleoAccessDataSet1.xsc">
+      <DependentUpon>NucleoAccessDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="NucleoAccessDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>NucleoAccessDataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="NucleoAccessDataSet1.xss">
+      <DependentUpon>NucleoAccessDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\Clase2.AcercaDe.datasource" />
+    <None Include="Properties\DataSources\Clase2.EmpleadoAgregar.datasource" />
+    <None Include="Properties\DataSources\Clase2.MenuPrincipal.datasource" />
+    <None Include="Properties\DataSources\Clase2.Program.datasource" />
+    <None Include="Properties\DataSources\Clase2.TareaAgregar.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\Captura2.jpeg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\3577429.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\istockphoto-1407160246-612x612.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\logiciels-gestion-des-taches-1280x640-1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\cadena-de-valor-industria-nuclear-en-espana-1400x1722.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\pngtree-vector-lock-icon-png-image_515444.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\7754b0fa-aa3e-496b-86b4-adb13c3b5b66.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>
